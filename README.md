@@ -16,6 +16,31 @@ A URL Shortener Microservice that allows users to submit a URL and receive a sho
   * `POST /api/shorturl` → submit a URL and get a shortened URL
   * `GET /api/shorturl/:id` → visit a short URL and be redirected
 
+---
+
+### 2. request-header-parser
+
+A Request Header Parser Microservice that returns information about the client making the request, including IP address, language, and browser/software details.
+
+* Location: `headerparser/`
+* API endpoint example:
+
+  * `GET /api/whoami` → returns a JSON object with `{ ipaddress, language, software }`
+
+---
+
+### 3. timestamp
+
+A Timestamp Microservice that parses dates provided in either string or UNIX timestamp format, and returns both UNIX (ms) and UTC string formats.
+
+* Location: `timestamp/`
+* API endpoint examples:
+
+  * `GET /api/2015-12-25` → `{ "unix": 1451001600000, "utc": "Fri, 25 Dec 2015 00:00:00 GMT" }`
+  * `GET /api/1451001600000` → `{ "unix": 1451001600000, "utc": "Fri, 25 Dec 2015 00:00:00 GMT" }`
+  * `GET /api/invalid-date` → `{ "error": "Invalid Date" }`
+  * `GET /api/` (no param) → returns current date/time
+
 ## Getting Started
 
 ### Cloning the Repository
