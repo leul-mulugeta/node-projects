@@ -41,6 +41,33 @@ A Timestamp Microservice that parses dates provided in either string or UNIX tim
   * `GET /api/invalid-date` → `{ "error": "Invalid Date" }`
   * `GET /api/` (no param) → returns current date/time
 
+---
+
+### 4. file-metadata
+
+A File Metadata Microservice that allows users to upload a file and returns information about the file, including original name, file type, and size.
+
+* Location: `file-metadata/`
+* API endpoint example:
+
+  * `POST /api/fileanalyse` → returns a JSON object with `{ name, type, size }` for the uploaded file
+
+---
+
+### 5. exercise-tracker
+
+An Exercise Tracker Microservice that allows users to create accounts, add exercises, and retrieve exercise logs with optional date range and limit filters.
+
+* Location: `exercise-tracker/`
+* API endpoint examples:
+
+  * `POST /api/users` → create a new user
+  * `GET /api/users` → retrieve all users
+  * `POST /api/users/:_id/exercises` → add an exercise for a user
+  * `GET /api/users/:_id/logs` → retrieve a user’s exercise log, supports optional query parameters: `from`, `to`, `limit`
+
+---
+
 ## Getting Started
 
 ### Cloning the Repository
